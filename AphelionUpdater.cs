@@ -114,6 +114,7 @@ public const string CurrentVersion = "1.3.0";
                 throw new FileNotFoundException($"Update manifest not found: {url}");
             }
 
+            json = json.TrimStart('\uFEFF').Trim();
             var manifest = JsonSerializer.Deserialize<UpdateManifest>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
                 ?? throw new InvalidDataException("Invalid update manifest JSON.");
 
