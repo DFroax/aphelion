@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APHELION — Atlas of Space</title>
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scroll-fill"></div></div>
+  <canvas id="ambient-stars" aria-hidden="true"></canvas>
+
+  <!-- Navigation: clean text only, zero emojis -->
+  <header class="site-nav" id="site-nav">
+    <a class="nav-brand" href="#top" data-scroll="#top">
+      <span class="brand-mark">Aphelion</span>
+      <span class="brand-sub">Atlas of the Universe</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <button class="nav-link active" data-scroll="#archive">Facts</button>
+      <button class="nav-link" data-scroll="#exploded">Interiors</button>
+      <button class="nav-link" data-scroll="#saturn">Saturn</button>
+      <button class="nav-link" data-scroll="#constellations">Constellations</button>
+      <button class="nav-link" data-scroll="#blueprint">Blueprints</button>
+      <button class="nav-link" data-scroll="#scale">Black holes</button>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="tool-btn" id="btn-search" title="Search facts">
+        <span>Search</span>
+        <span class="tool-kbd">/</span>
+      </button>
+      <button class="tool-btn" id="btn-updates" title="Check for updates">
+        <span id="update-nav-label">v1.3</span>
+      </button>
+      <button class="tool-btn" id="btn-blueprint-global" title="Toggle schematic grid mode">
+        <span>Blueprint</span>
+        <span class="tool-kbd">B</span>
+      </button>
+      <button class="tool-btn" id="btn-drone" title="Toggle ambient deep-space drone">
+        <span>Drone</span>
+      </button>
+      <button class="tool-btn" id="btn-audio" title="Toggle all sound effects">
+        <span id="audio-label">Sound off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO: Asymmetric editorial composition + 6,500-particle interactive scatter sculpture -->
+  <section class="hero" id="top">
+    <canvas id="cosmos-canvas" aria-label="Interactive particle sculpture of space phenomena"></canvas>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1 class="hero-title">Everything beyond<br />our <em>sky</em>, explained</h1>
+        <p class="hero-lead">
+          Read sixty-seven illustrated entries on the largest black holes ever measured, hypergiant stars, what planets hold beneath their crusts, Saturn and its moons in 3D, constellations in depth, and white holes.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" data-scroll="#archive">Read the archive</button>
+          <button class="btn-ghost" data-scroll="#exploded">Open exploded view</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-footer">
+      <div class="sculpture-switcher" role="tablist" aria-label="Particle formation">
+        <button class="shape-tab active" data-shape="blackhole">Accretion disk</button>
+        <button class="shape-tab" data-shape="solar">Solar system</button>
+        <button class="shape-tab" data-shape="galaxy">Cosmic web</button>
+        <button class="shape-tab" data-shape="whitehole">White hole</button>
+        <button class="shape-tab" data-shape="pulsar">Magnetar</button>
+        <button class="shape-tab" data-shape="dipper">Big Dipper</button>
+      </div>
+      <p class="hero-hint" id="hero-hint">
+        6,500 points of light. Move your cursor through them and watch them return.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 01: GROUPED SPACE FACTS + GRAVITY SANDBOX -->
+  <section class="section" id="archive">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">01 / Fact archive</span>
+          <h2 class="section-title">Organized by where<br />in <em>space</em> it happens</h2>
+        </div>
+        <p class="section-desc">
+          Pick a chapter to filter the reading archive, click any entry to open the full dossier, or switch on Gravity Mode to drop the cards into an interactive orbital physics simulation.
+        </p>
+      </div>
+
+      <div class="archive-toolbar reveal">
+        <div class="group-tabs" id="group-tabs" role="tablist" aria-label="Fact groups"></div>
+        <div class="archive-controls">
+          <button class="tool-btn" id="btn-saved-filter" title="Show bookmarked entries">
+            <span id="saved-count-label">Saved (0)</span>
+          </button>
+          <button class="tool-btn" id="btn-gravity" title="Toggle interactive physics sandbox">
+            <span>Gravity mode</span>
+            <span class="tool-kbd">G</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="active-chapter-banner reveal">
+        <p class="chapter-summary" id="chapter-summary"></p>
+        <div class="chapter-metric" id="chapter-metric"></div>
+      </div>
+
+      <div class="facts-stage" id="facts-stage">
+        <canvas id="gravity-well-canvas" aria-hidden="true"></canvas>
+        <div class="gravity-hud">
+          <div class="gravity-note">Hold mouse anywhere to form a gravity well &middot; Drag cards to throw</div>
+          <div class="gravity-actions">
+            <button class="tool-btn" id="btn-zero-g">Zero-G drift</button>
+            <button class="tool-btn" id="btn-reset-grid">Restore grid</button>
+          </div>
+        </div>
+        <div class="facts-grid" id="facts-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: EXPLODED VIEW — "What Are Planets Made Of?" -->
+  <section class="section section-solid" id="exploded">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">02 / Exploded view</span>
+          <h2 class="section-title">What planets are<br />actually <em>made of</em></h2>
+        </div>
+        <p class="section-desc">
+          Drag the scrubber or click the sphere to separate every internal shell &mdash; from atmospheric cloud decks down to metallic hydrogen oceans and solid iron cores.
+        </p>
+      </div>
+
+      <div class="exploded-layout reveal">
+        <div class="exploded-stage-wrap">
+          <canvas id="exploded-canvas" aria-label="Interactive exploded cross-section of celestial bodies"></canvas>
+          <div class="exploded-controls">
+            <div class="scrubber-wrap">
+              <span class="scrubber-label">Assembled</span>
+              <input class="editorial-range" id="explode-range" type="range" min="0" max="100" value="62" aria-label="Exploded separation amount" />
+              <span class="scrubber-label" id="explode-pct">62%</span>
+            </div>
+            <button class="tool-btn" id="btn-explode-toggle">Collapse</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="planet-selector" id="planet-selector" role="tablist" aria-label="Celestial bodies"></div>
+          <div class="planet-meta" id="planet-meta"></div>
+          <div class="layer-list" id="layer-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: 3D SATURN & 16 CLICKABLE MOONS -->
+  <section class="section" id="saturn">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">03 / Saturn &amp; moons</span>
+          <h2 class="section-title">Explore Saturn in 3D and<br />click each of its <em>moons</em></h2>
+        </div>
+        <p class="section-desc">
+          Drag to orbit Saturn&rsquo;s icy rings and all <strong>293 confirmed moons</strong> &mdash; including the 7 major worlds, inner ring shepherds, Inuit, Gallic, and 210 backward Norse irregulars. Click any moon to inspect its live 3D render and fun fact.
+        </p>
+      </div>
+
+      <div class="saturn-layout reveal">
+        <div class="saturn-stage-wrap">
+          <canvas id="saturn-canvas" aria-label="Interactive 3D Saturn and orbiting moons"></canvas>
+          <div class="exploded-controls">
+            <div class="scrubber-wrap">
+              <span class="scrubber-label">Zoom</span>
+              <input class="editorial-range" id="saturn-zoom" type="range" min="5" max="100" value="42" aria-label="Zoom Saturn view" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="tool-btn active" id="btn-saturn-swarm">All 293 in 3D</button>
+              <button class="tool-btn" id="btn-saturn-play">Pause orbits</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="moon-inspector">
+          <div class="moon-canvas-wrap">
+            <canvas id="moon-canvas" aria-label="3D close-up render of selected Saturn moon"></canvas>
+          </div>
+          <div class="moon-info">
+            <span class="section-index" id="moon-cat" style="margin-bottom:4px;">Largest moon</span>
+            <h3 id="moon-name">Titan</h3>
+            <div class="moon-size-block">
+              <div class="moon-size-val" id="moon-size">5,150 km wide</div>
+              <div class="moon-size-cmp" id="moon-size-cmp">1.48&times; Earth&rsquo;s Moon</div>
+              <div class="moon-scale-track"><div class="moon-scale-fill" id="scale-bar-fill"></div></div>
+              <div class="moon-scale-caption">Relative to Titan (5,150 km)</div>
+            </div>
+            <div class="moon-specs-mini">
+              <div><span>Orbit distance</span><strong id="moon-dist">1,221,870 km</strong></div>
+              <div><span>Orbital period</span><strong id="moon-period">15.95 days</strong></div>
+              <div><span>Discovered</span><strong id="moon-year">1655</strong></div>
+            </div>
+            <p class="moon-fact" id="moon-fact"></p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="moon-roster-wrap reveal">
+        <div class="moon-roster-controls">
+          <div class="moon-filters" id="moon-filters"></div>
+          <div class="moon-search-sort">
+            <input class="update-url-input" id="moon-search" type="text" placeholder="Search all 293 moons (e.g. Titan, S/2023, Phoebe)..." />
+            <select class="moon-sort-select" id="moon-sort" aria-label="Sort moons">
+              <option value="dist">Nearest first</option>
+              <option value="largest">Largest first</option>
+              <option value="smallest">Smallest first</option>
+              <option value="name">Name A–Z</option>
+              <option value="newest">Newest discovered</option>
+            </select>
+          </div>
+        </div>
+        <div class="moon-roster-head">
+          <span class="scrubber-label" id="moon-roster-count">Showing 293 of 293 confirmed moons</span>
+        </div>
+        <div class="moon-roster-scroll">
+          <div class="moon-roster" id="moon-roster"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: CONSTELLATIONS — Big Dipper, Orion, 3D Light-Year Depth & ±100k Year Drift -->
+  <section class="section section-solid" id="constellations">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">04 / Constellations</span>
+          <h2 class="section-title">How the Big Dipper<br /><em>changes</em> across depth and time</h2>
+        </div>
+        <p class="section-desc">
+          Constellations only look flat from Earth. Switch star patterns to watch their lines trace across the sky, swing into real 3D light-year depth, or slide &plusmn;100,000 years to see stars drift apart.
+        </p>
+      </div>
+
+      <div class="const-toolbar reveal">
+        <div class="const-tabs" id="constellation-tabs" role="tablist" aria-label="Constellations"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="tool-btn active" id="btn-const-guide">Polaris guide</button>
+          <button class="tool-btn" id="btn-const-3d">3D depth view</button>
+        </div>
+      </div>
+
+      <div class="const-wrap reveal">
+        <div class="const-stage-grid">
+          <canvas id="constellation-canvas" aria-label="Interactive constellation observatory"></canvas>
+          <aside class="const-side">
+            <div class="const-meta">
+              <h3 id="const-title">Big Dipper</h3>
+              <div class="const-latin" id="const-latin"></div>
+              <p class="const-fact" id="const-fact"></p>
+            </div>
+            <div class="const-hud">
+              <div class="const-hud-label">Selected star</div>
+              <div class="const-hud-star" id="const-star-name">Hover any star</div>
+              <div class="const-hud-meta" id="const-star-meta"></div>
+              <p class="const-hud-note" id="const-star-note"></p>
+            </div>
+          </aside>
+        </div>
+        <div class="const-controls">
+          <div class="scrubber-wrap">
+            <span class="scrubber-label">&minus;100k yrs</span>
+            <input class="editorial-range" id="const-time" type="range" min="-100000" max="100000" step="1000" value="0" aria-label="Proper motion year offset" />
+            <span class="scrubber-label" id="const-time-label" style="min-width:74px; text-align:right;">Today</span>
+          </div>
+          <button class="tool-btn" id="btn-const-play">Play &plusmn;100k yrs</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: BLUEPRINT REVEAL — Interactive X-Ray Optical Lens -->
+  <section class="section" id="blueprint">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">05 / Blueprint reveal</span>
+          <h2 class="section-title">Move the lens to see<br />the <em>physics</em> underneath</h2>
+        </div>
+        <p class="section-desc">
+          Pass your cursor over each astronomical plate to cut open a live schematic lens showing gravitational radii, magnetic poles, ring geometry, and Penrose spacetime diagrams.
+        </p>
+      </div>
+
+      <div class="blueprint-controls reveal">
+        <div class="blueprint-tabs" id="blueprint-tabs" role="tablist" aria-label="Blueprint plates"></div>
+        <div class="scrubber-wrap" style="max-width: 240px;">
+          <span class="scrubber-label">Lens</span>
+          <input class="editorial-range" id="lens-size" type="range" min="80" max="260" value="148" aria-label="Blueprint lens radius" />
+        </div>
+      </div>
+
+      <div class="blueprint-frame reveal">
+        <canvas id="blueprint-canvas" aria-label="Interactive blueprint x-ray reveal plate"></canvas>
+        <div class="blueprint-bar">
+          <span id="bp-caption">Hover across the plate to inspect schematic geometry.</span>
+          <span id="bp-coords">R 0.00 &middot; &theta; 0.0&deg;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: BLACK HOLE TRUE-SCALE COMPARATOR -->
+  <section class="section section-solid" id="scale">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">06 / Horizon scale</span>
+          <h2 class="section-title">How large the biggest<br /><em>black holes</em> really get</h2>
+        </div>
+        <p class="section-desc">
+          Switch between stellar and ultramassive event horizons or slide the logarithmic zoom to compare them directly against the orbit of Neptune and our Sun.
+        </p>
+      </div>
+
+      <div class="scale-wrap reveal">
+        <canvas id="scale-canvas" aria-label="Logarithmic comparison of black hole event horizons"></canvas>
+        <div class="scale-zoom-row">
+          <span class="scrubber-label">Scale zoom</span>
+          <input class="editorial-range" id="scale-zoom" type="range" min="0" max="100" value="72" aria-label="Logarithmic horizon scale" />
+          <span class="scrubber-label" id="scale-fov-label">FOV</span>
+        </div>
+        <div class="scale-footer">
+          <div class="scale-selector" id="scale-selector"></div>
+          <div></div>
+          <div class="scale-info" id="scale-info"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Aphelion</div>
+        <p class="footer-note">
+          An offline desktop atlas of space science. All simulations, cross-sections, schematics, and scale comparisons render live on your machine.
+        </p>
+      </div>
+      <div class="footer-shortcuts">
+        <span><b>/</b> Search</span>
+        <span><b>B</b> Blueprint</span>
+        <span><b>G</b> Gravity</span>
+        <span><b>&larr; &rarr;</b> Next fact</span>
+        <span><b>Esc</b> Close</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Deep-Dive Reading Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="reader-drawer" id="reader-drawer" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="drawer-top">
+      <span class="drawer-meta" id="drawer-meta">01 / Solar system</span>
+      <div style="display:flex; gap:8px;">
+        <button class="tool-btn" id="btn-bookmark">Save</button>
+        <button class="tool-btn" id="btn-drawer-close">Close</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawer-body">
+      <div class="drawer-visual-wrap">
+        <canvas id="drawer-visual" aria-label="Animated astronomical visual for this entry"></canvas>
+      </div>
+      <h2 class="drawer-title" id="drawer-title"></h2>
+      <p class="drawer-lead" id="drawer-lead"></p>
+      <div class="drawer-specs" id="drawer-specs"></div>
+      <div class="drawer-article" id="drawer-article"></div>
+    </div>
+    <div class="drawer-footer">
+      <button class="tool-btn" id="btn-prev-fact">&larr; Previous</button>
+      <span class="scrubber-label" id="drawer-counter">1 / 49</span>
+      <button class="tool-btn" id="btn-next-fact">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <!-- Search Modal -->
+  <div class="search-backdrop" id="search-backdrop" aria-hidden="true">
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search space facts">
+      <div class="search-input-row">
+        <input class="search-input" id="search-input" type="text" placeholder="Search black holes, white holes, diamond rain, Phoenix A..." autocomplete="off" />
+        <button class="tool-btn" id="btn-search-close">Esc</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- One-Click Auto-Update Modal -->
+  <div class="search-backdrop" id="update-backdrop" aria-hidden="true">
+    <div class="search-dialog update-dialog" role="dialog" aria-modal="true" aria-label="Aphelion Updates">
+      <div class="drawer-top">
+        <span class="drawer-meta" id="update-version-meta">APHELION v1.3.0 &middot; GitHub Updater</span>
+        <button class="tool-btn" id="btn-update-close">Esc</button>
+      </div>
+      <div class="update-body">
+        <h3 class="update-title" id="update-title">Stay up to date in one click</h3>
+        <p class="update-msg" id="update-msg">
+          Future updates download and replace APHELION.exe in place, keeping your saved bookmarks intact with zero re-installing.
+        </p>
+        <div class="update-progress-wrap" id="update-progress-wrap" style="display:none;">
+          <div class="update-progress-bar"><div class="update-progress-fill" id="update-progress-fill"></div></div>
+          <span class="scrubber-label" id="update-progress-label">0%</span>
+        </div>
+        <div class="update-actions">
+          <button class="btn-primary" id="btn-check-update">Check for updates</button>
+          <button class="btn-primary" id="btn-install-update" style="display:none;">Install update &amp; restart</button>
+        </div>
+        <details class="update-config">
+          <summary>Update feed URL (manifest JSON)</summary>
+          <div class="update-url-row">
+            <input class="update-url-input" id="update-url-input" type="text" placeholder="https://your-host/update-manifest.json" />
+            <button class="tool-btn" id="btn-save-update-url">Save URL</button>
+          </div>
+          <p class="update-hint">Defaults to <code>https://github.com/DFroax/aphelion/releases/latest/download/update-manifest.json</code>.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="saturn-moons-293.js"></script>
+  <script src="audio.js"></script>
+  <script src="fact-visuals.js"></script>
+  <script src="particles.js"></script>
+  <script src="exploded.js"></script>
+  <script src="saturn.js"></script>
+  <script src="constellations.js"></script>
+  <script src="blueprint.js"></script>
+  <script src="scale.js"></script>
+  <script src="gravity.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
