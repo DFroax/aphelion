@@ -39,6 +39,9 @@
   const particles = window.AphelionParticles ? window.AphelionParticles.init() : null;
   if (window.AphelionExploded) window.AphelionExploded.init();
   if (window.AphelionSaturn) window.AphelionSaturn.init();
+  if (window.AphelionSpectral) window.AphelionSpectral.init();
+  if (window.AphelionTunnel) window.AphelionTunnel.init();
+  if (window.AphelionSpiral) window.AphelionSpiral.init();
   if (window.AphelionConstellations) window.AphelionConstellations.init();
   if (window.AphelionBlueprint) window.AphelionBlueprint.init();
   if (window.AphelionScale) window.AphelionScale.init();
@@ -74,7 +77,7 @@
   const nav = document.getElementById('site-nav');
   const scrollFill = document.getElementById('scroll-fill');
   const navButtons = Array.from(document.querySelectorAll('.nav-link'));
-  const spySections = ['#archive', '#exploded', '#saturn', '#constellations', '#blueprint', '#scale'].map((s) => document.querySelector(s));
+  const spySections = ['#archive', '#exploded', '#saturn', '#spectral', '#tunnel', '#spiral', '#constellations', '#blueprint', '#scale'].map((s) => document.querySelector(s));
 
   function updateScroll() {
     const sy = window.scrollY || 0;
@@ -527,6 +530,7 @@
     }
   });
 
+  window.AphelionOpenFact = openDrawer;
   persistSaved();
   renderArchive();
 })();

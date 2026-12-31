@@ -23,7 +23,10 @@
       <button class="nav-link active" data-scroll="#archive">Facts</button>
       <button class="nav-link" data-scroll="#exploded">Interiors</button>
       <button class="nav-link" data-scroll="#saturn">Saturn</button>
-      <button class="nav-link" data-scroll="#constellations">Constellations</button>
+      <button class="nav-link" data-scroll="#spectral">Spectrum</button>
+      <button class="nav-link" data-scroll="#tunnel">Tunnel</button>
+      <button class="nav-link" data-scroll="#spiral">Spiral</button>
+      <button class="nav-link" data-scroll="#constellations">Stars</button>
       <button class="nav-link" data-scroll="#blueprint">Blueprints</button>
       <button class="nav-link" data-scroll="#scale">Black holes</button>
     </nav>
@@ -34,7 +37,7 @@
         <span class="tool-kbd">/</span>
       </button>
       <button class="tool-btn" id="btn-updates" title="Check for updates">
-        <span id="update-nav-label">v1.3</span>
+        <span id="update-nav-label">v1.4</span>
       </button>
       <button class="tool-btn" id="btn-blueprint-global" title="Toggle schematic grid mode">
         <span>Blueprint</span>
@@ -57,7 +60,7 @@
       <div class="hero-copy">
         <h1 class="hero-title">Everything beyond<br />our <em>sky</em>, explained</h1>
         <p class="hero-lead">
-          Read sixty-seven illustrated entries on the largest black holes ever measured, hypergiant stars, what planets hold beneath their crusts, Saturn and its moons in 3D, constellations in depth, and white holes.
+          Read eighty-two illustrated entries on the largest black holes ever measured, hypergiant stars, interstellar scouts, molten iron rain exoplanets, Saturn and all 293 moons in 3D, a warp-speed cosmic tunnel, constellations in depth, and white holes.
         </p>
         <div class="hero-actions">
           <button class="btn-primary" data-scroll="#archive">Read the archive</button>
@@ -236,12 +239,116 @@
     </div>
   </section>
 
-  <!-- SECTION 04: CONSTELLATIONS — Big Dipper, Orion, 3D Light-Year Depth & ±100k Year Drift -->
+  <!-- SECTION 04: SPECTRAL SPIN — Interactive Color-Shifting Star Class Showcase -->
+  <section class="section spectral-section" id="spectral">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">04 / Spectral spin</span>
+          <h2 class="section-title">Scroll to spin every<br /><em>star class</em> alive</h2>
+        </div>
+        <p class="section-desc">
+          Cycle from blistering ultraviolet O-type supergiants down to ember red dwarfs, magnetars, white dwarfs, and event horizons. Each turn spins the live 3D object, swaps its telemetry, and shifts the entire room&rsquo;s blackbody color.
+        </p>
+      </div>
+
+      <div class="spectral-layout reveal" id="spectral-stage">
+        <div class="spectral-canvas-wrap">
+          <div class="spectral-backdrop-word" id="spectral-backdrop-word" aria-hidden="true">SOLAR</div>
+          <canvas id="spectral-canvas" aria-label="Interactive rotating spectral star class sphere"></canvas>
+          <div class="spectral-nav-controls">
+            <button class="tool-btn" id="spectral-prev" aria-label="Previous star class">&larr; Prev</button>
+            <span class="scrubber-label" id="spectral-counter">02 / 07</span>
+            <button class="tool-btn" id="spectral-next" aria-label="Next star class">Next &rarr;</button>
+          </div>
+        </div>
+
+        <aside class="spectral-info">
+          <span class="section-index" id="spectral-code">G2V &middot; SPECTRAL CLASS</span>
+          <h3 id="spectral-name">The Sun</h3>
+          <p class="spectral-blurb" id="spectral-blurb"></p>
+          <div class="spectral-specs" id="spectral-specs"></div>
+          <button class="btn-primary" id="spectral-open-dossier">Open dossier</button>
+        </aside>
+      </div>
+
+      <div class="spectral-chips reveal" id="spectral-tabs" role="tablist" aria-label="Spectral classes"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: COSMIC WARP TUNNEL — Circular 3D Flight Through Deep Space -->
+  <section class="section section-solid" id="tunnel">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">05 / Cosmic warp tunnel</span>
+          <h2 class="section-title">Fly forward from Earth<br />to the <em>edge of light</em></h2>
+        </div>
+        <p class="section-desc">
+          Scroll inside the tunnel or hold <strong>Engage warp</strong> to accelerate through twelve concentric milestone rings stretching from low Earth orbit to the cosmic microwave background. Click any passing plate to read its dossier.
+        </p>
+      </div>
+
+      <div class="tunnel-wrap reveal">
+        <div class="tunnel-canvas-box">
+          <canvas id="tunnel-canvas" aria-label="Interactive 3D cosmic warp tunnel"></canvas>
+          <div class="tunnel-hud-top">
+            <span class="tunnel-tag">APPROACHING</span>
+            <strong id="tunnel-landmark">Earth Orbit</strong>
+            <span class="tunnel-dist" id="tunnel-dist">400 km</span>
+          </div>
+          <div class="tunnel-crosshair" aria-hidden="true"></div>
+        </div>
+        <div class="exploded-controls">
+          <div class="scrubber-wrap">
+            <span class="scrubber-label">Cruise</span>
+            <input class="editorial-range" id="tunnel-speed" type="range" min="0" max="100" value="20" aria-label="Tunnel flight speed" />
+            <span class="scrubber-label" id="tunnel-speed-label" style="min-width:72px; text-align:right;">1.0&times; drift</span>
+          </div>
+          <button class="btn-primary tunnel-warp-btn" id="btn-tunnel-warp">Hold for warp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: SPIRAL GALLERY — Giant 3D Helical Ribbon of New Discoveries -->
+  <section class="section" id="spiral">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-index">06 / Spiral gallery</span>
+          <h2 class="section-title">Drag to spin fourteen<br />new cosmic <em>discoveries</em></h2>
+        </div>
+        <p class="section-desc">
+          Every discovery orbits in a tilted helical ribbon around the room &mdash; interstellar scouts, molten iron rain worlds, the Bo&ouml;tes Void, and JWST&rsquo;s earliest galaxies. Drag or scroll to spin freely, then click any plate to open its dossier.
+        </p>
+      </div>
+
+      <div class="spiral-wrap reveal">
+        <div class="spiral-stage" id="spiral-stage">
+          <div class="spiral-backdrop-title" aria-hidden="true">DISCOVERIES</div>
+          <div class="spiral-world" id="spiral-world"></div>
+        </div>
+        <div class="spiral-footer">
+          <div>
+            <div class="spiral-active-title" id="spiral-active-title">1I/&lsquo;Oumuamua</div>
+            <div class="spiral-active-sub" id="spiral-active-sub">Interstellar scout</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span class="scrubber-label">Drag or scroll &middot; Click any card</span>
+            <button class="tool-btn active" id="btn-spiral-auto">Pause spin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07: CONSTELLATIONS — Big Dipper, Orion, 3D Light-Year Depth & ±100k Year Drift -->
   <section class="section section-solid" id="constellations">
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <span class="section-index">04 / Constellations</span>
+          <span class="section-index">07 / Constellations</span>
           <h2 class="section-title">How the Big Dipper<br /><em>changes</em> across depth and time</h2>
         </div>
         <p class="section-desc">
@@ -286,12 +393,12 @@
     </div>
   </section>
 
-  <!-- SECTION 05: BLUEPRINT REVEAL — Interactive X-Ray Optical Lens -->
+  <!-- SECTION 08: BLUEPRINT REVEAL — Interactive X-Ray Optical Lens -->
   <section class="section" id="blueprint">
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <span class="section-index">05 / Blueprint reveal</span>
+          <span class="section-index">08 / Blueprint reveal</span>
           <h2 class="section-title">Move the lens to see<br />the <em>physics</em> underneath</h2>
         </div>
         <p class="section-desc">
@@ -317,12 +424,12 @@
     </div>
   </section>
 
-  <!-- SECTION 06: BLACK HOLE TRUE-SCALE COMPARATOR -->
+  <!-- SECTION 09: BLACK HOLE TRUE-SCALE COMPARATOR -->
   <section class="section section-solid" id="scale">
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <span class="section-index">06 / Horizon scale</span>
+          <span class="section-index">09 / Horizon scale</span>
           <h2 class="section-title">How large the biggest<br /><em>black holes</em> really get</h2>
         </div>
         <p class="section-desc">
@@ -406,7 +513,7 @@
   <div class="search-backdrop" id="update-backdrop" aria-hidden="true">
     <div class="search-dialog update-dialog" role="dialog" aria-modal="true" aria-label="Aphelion Updates">
       <div class="drawer-top">
-        <span class="drawer-meta" id="update-version-meta">APHELION v1.3.0 &middot; GitHub Updater</span>
+        <span class="drawer-meta" id="update-version-meta">APHELION v1.4.0 &middot; GitHub Updater</span>
         <button class="tool-btn" id="btn-update-close">Esc</button>
       </div>
       <div class="update-body">
@@ -441,6 +548,9 @@
   <script src="particles.js"></script>
   <script src="exploded.js"></script>
   <script src="saturn.js"></script>
+  <script src="spectral.js"></script>
+  <script src="tunnel.js"></script>
+  <script src="spiral.js"></script>
   <script src="constellations.js"></script>
   <script src="blueprint.js"></script>
   <script src="scale.js"></script>

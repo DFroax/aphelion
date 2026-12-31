@@ -84,7 +84,7 @@ internal sealed class MainForm : Form
         var baseDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "Aphelion",
-            "www-v7"
+            "www-v8"
         );
         Directory.CreateDirectory(baseDir);
 

@@ -13,7 +13,7 @@ namespace Aphelion;
 /// </summary>
 internal sealed class AphelionUpdater
 {
-public const string CurrentVersion = "1.3.0";
+public const string CurrentVersion = "1.4.0";
     // Official GitHub Releases latest manifest URL — users update directly from GitHub inside the app!
     public const string DefaultManifestUrl = "https://github.com/DFroax/aphelion/releases/latest/download/update-manifest.json";
 
@@ -22,7 +22,7 @@ public const string CurrentVersion = "1.3.0";
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("AphelionUpdater/1.3.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("AphelionUpdater/1.4.0");
         return client;
     }
     private readonly Action<object> _postToWeb;

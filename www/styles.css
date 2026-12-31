@@ -163,7 +163,7 @@ body.search-open {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
 }
 
 .nav-link {
@@ -1896,13 +1896,394 @@ body.global-blueprint {
   margin-right: 6px;
 }
 
+/* =====================================================================
+   04 / SPECTRAL SPIN — Color-shifting star class centerpiece
+   ===================================================================== */
+.spectral-section {
+  --spec-bg: #160f07;
+  --spec-bg2: #2d1c0c;
+  --spec-accent: #e0a458;
+  background: radial-gradient(circle at 38% 58%, var(--spec-bg2), var(--spec-bg) 68%);
+  transition: background 680ms var(--ease-expo);
+}
+
+.spectral-section .section-index {
+  color: var(--spec-accent);
+  transition: color 520ms var(--ease-out);
+}
+
+.spectral-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.spectral-canvas-wrap {
+  position: relative;
+  border: 1px solid var(--hairline-mid);
+  background: rgba(5, 6, 8, 0.36);
+  height: 460px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.spectral-backdrop-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 22px;
+  font-family: var(--font-display);
+  font-size: clamp(58px, 7.2vw, 102px);
+  letter-spacing: 0.14em;
+  line-height: 0.9;
+  color: var(--spec-accent);
+  opacity: 0.24;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: color 520ms var(--ease-out);
+}
+
+.spectral-backdrop-word.swap-in {
+  animation: specWordSwap 560ms var(--ease-expo);
+}
+
+@keyframes specWordSwap {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to   { opacity: 0.24; transform: translateY(0) scale(1); }
+}
+
+#spectral-canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.spectral-nav-controls {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.spectral-nav-controls .tool-btn {
+  pointer-events: auto;
+  background: rgba(7, 7, 8, 0.72);
+}
+
+.spectral-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid var(--hairline-mid);
+  background: rgba(7, 7, 8, 0.62);
+}
+
+.spectral-info h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.02;
+  color: var(--ink-primary);
+}
+
+.spectral-blurb {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.spectral-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.spectral-specs div span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.spectral-specs div strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.spectral-chips {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.spectral-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  background: rgba(7, 7, 8, 0.45);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 220ms var(--ease-out), background 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+
+.spectral-chip .chip-name {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.spectral-chip:hover {
+  border-color: var(--hairline-strong);
+  color: var(--ink-primary);
+}
+
+.spectral-chip.active {
+  border-color: var(--spec-accent);
+  background: rgba(241, 237, 228, 0.08);
+  color: var(--ink-primary);
+}
+
+.spectral-chip.active .chip-name {
+  color: var(--spec-accent);
+}
+
+/* =====================================================================
+   05 / COSMIC WARP TUNNEL — Concentric 3D milestone flight
+   ===================================================================== */
+.tunnel-wrap {
+  border: 1px solid var(--hairline-mid);
+  background: #050608;
+}
+
+.tunnel-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#tunnel-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tunnel-hud-top {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  pointer-events: none;
+  background: rgba(7, 7, 8, 0.78);
+  border: 1px solid var(--hairline-mid);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tunnel-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.tunnel-hud-top strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.08;
+  color: var(--ink-primary);
+}
+
+.tunnel-dist {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.tunnel-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(224, 164, 88, 0.36);
+  pointer-events: none;
+}
+
+.tunnel-warp-btn {
+  height: 36px;
+  padding: 0 20px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  user-select: none;
+}
+
+.tunnel-warp-btn.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #070708;
+}
+
+/* =====================================================================
+   06 / SPIRAL GALLERY — 3D helical ribbon of cosmic discoveries
+   ===================================================================== */
+.spiral-wrap {
+  border: 1px solid var(--hairline-mid);
+  background: radial-gradient(circle at 50% 50%, #101218, #060708 72%);
+}
+
+.spiral-stage {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.spiral-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.spiral-backdrop-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 148px);
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: 450;
+}
+
+.spiral-world {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spiral-card {
+  position: absolute;
+  width: 192px;
+  padding: 0;
+  background: #0b0c10;
+  border: 1px solid var(--hairline-mid);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  backface-visibility: hidden;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+  transition: border-color 180ms ease;
+  overflow: hidden;
+}
+
+.spiral-card:hover,
+.spiral-card.is-front {
+  border-color: var(--accent);
+}
+
+.spiral-card canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.spiral-card-cap {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #090a0d;
+  border-top: 1px solid var(--hairline);
+}
+
+.spiral-card-cap strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.spiral-card-cap span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.spiral-footer {
+  padding: 16px 22px;
+  border-top: 1px solid var(--hairline);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.spiral-active-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.05;
+  color: var(--ink-primary);
+}
+
+.spiral-active-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
 /* Responsive */
 @media (max-width: 1120px) {
   .facts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .exploded-layout {
+  .exploded-layout,
+  .spectral-layout {
     grid-template-columns: 1fr;
+  }
+  .spectral-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .section-head {
     grid-template-columns: 1fr;

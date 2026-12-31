@@ -9,7 +9,7 @@
     <AssemblyName>APHELION</AssemblyName>
     <RootNamespace>Aphelion</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.3.0</Version>
+    <Version>1.4.0</Version>
     <Product>Aphelion — Atlas of Space</Product>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>

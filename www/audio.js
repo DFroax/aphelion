@@ -452,6 +452,29 @@
       if (!enabled) return;
       tone(playing ? 293.66 : 440, playing ? 587.33 : 220, 0.34, 0.16, 'sine');
       noiseSweep(playing ? 500 : 1400, playing ? 1600 : 400, 0.28, 0.11, 2.0);
+    },
+
+    // ---- Spectral Spin, Warp Tunnel & Spiral Gallery Foley ----
+    spectralShift(tempNorm = 0.5) {
+      if (!enabled) return;
+      const base = 110 + tempNorm * 240;
+      tone(base, base * 1.45, 0.44, 0.20, 'triangle');
+      tone(base * 2, base * 1.5, 0.34, 0.11, 'sine', 0.04);
+      noiseSweep(300 + tempNorm * 400, 1400 + tempNorm * 1200, 0.36, 0.14, 1.8);
+    },
+
+    warpPulse(speedNorm = 0.5) {
+      if (!enabled) return;
+      const f = 90 + speedNorm * 310;
+      tone(f, f * 1.75, 0.26, 0.12 + speedNorm * 0.10, 'sine');
+      noiseSweep(400 + speedNorm * 900, 1800 + speedNorm * 2400, 0.24, 0.09 + speedNorm * 0.09, 2.4);
+    },
+
+    spiralStep() {
+      const now = performance.now();
+      if (!enabled || now - lastHoverAt < 65) return;
+      lastHoverAt = now;
+      tone(520 + Math.random() * 160, 440, 0.075, 0.085, 'sine');
     }
   };
 

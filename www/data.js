@@ -10,7 +10,7 @@ window.APHELION_DATA = {
       shape: 'blackhole',
       summary: 'Every entry across the Solar System, planetary interiors, constellations, ultramassive black holes, white holes, cosmic structure, and deep time.',
       metricLabel: 'Archive entries',
-      metricValue: '67 dossiers'
+      metricValue: '82 dossiers'
     },
     {
       id: 'constellations',
@@ -1289,6 +1289,280 @@ window.APHELION_DATA = {
       body: [
         'Just as a black hole traps photons inside a shrinking sphere, dark energy surrounds Earth with a vast cosmic boundary emitting an ultra-faint quantum warmth — ensuring that in 100 billion years, distant galaxies will quietly slip behind a one-way horizon forever.'
       ]
+    },
+
+    // ===================== NEW DISCOVERIES (v1.4 — 15 dossiers) =====================
+    {
+      id: 'oumuamua',
+      group: 'solar',
+      title: '1I/ʻOumuamua tumbled through our Solar System from another star',
+      excerpt: 'In 2017 astronomers spotted a steep hyperbolic trajectory — proving a reddish, skyscraper-sized shard had wandered between stars before grazing the Sun.',
+      stat: '87.7 km/s hyperbolic exit',
+      lead: 'Its name means “scout” in Hawaiian. Unlike every comet or asteroid bound to the Sun, ʻOumuamua arrived too fast for gravity to ever catch.',
+      specs: [
+        { k: 'Discovered', v: 'Oct 2017 (Pan-STARRS1)' },
+        { k: 'Estimated size', v: '~100–400 m elongated' },
+        { k: 'Perihelion speed', v: '87.7 km/s (315,700 km/h)' },
+        { k: 'Mystery', v: 'Tiny non-gravitational push' }
+      ],
+      body: [
+        'Every 7 to 8 hours, ʻOumuamua’s brightness swung by a factor of ten — showing an extreme pancake or cigar shape tumbling chaotically end over end. As it swung away past Earth, it accelerated slightly faster than sunlight alone predicted, likely from unseen outgassing of trapped hydrogen or nitrogen ice.',
+        'It now races outward past Neptune’s orbit, destined to wander interstellar darkness for hundreds of millions of years before brushing another star.'
+      ],
+      callout: 'Followed two years later by icy comet 2I/Borisov, ʻOumuamua proved interstellar wanderers visit our backyard far more often than anyone guessed.'
+    },
+    {
+      id: 'wasp-76b',
+      group: 'extremes',
+      title: 'On exoplanet WASP-76b, iron evaporates at noon and falls as molten rain at night',
+      excerpt: 'Tidally locked to a blazing F-type star, its day side exceeds 2,400 °C — hot enough to split molecules into atoms and boil solid metal into sky-high vapor.',
+      stat: '2,400 °C iron rain',
+      lead: 'Forget water clouds: across WASP-76b’s terminator line, supersonic winds carry iron gas from blistering daylight into darkness where it condenses into glowing liquid metal droplets.',
+      specs: [
+        { k: 'Distance', v: '640 ly (Pisces)' },
+        { k: 'Day-side temp', v: '> 2,400 °C (4,350 °F)' },
+        { k: 'Year length', v: '1.81 Earth days' },
+        { k: 'Signature', v: 'Neutral iron vapor (VLT)' }
+      ],
+      body: [
+        'Using the Very Large Telescope’s ESPRESSO spectrograph, astronomers detected a sharp iron vapor signal exclusively on the planet’s evening terminator — completely missing on the cooler morning side.',
+        'That asymmetry reveals violent global wind jets hauling vaporized metal toward the night hemisphere, where droplets fall straight into an atmosphere hotter than any blast furnace on Earth.'
+      ]
+    },
+    {
+      id: 'hd-189733b',
+      group: 'extremes',
+      title: 'HD 189733 b looks serene cobalt blue — while howling sideways storms of glass',
+      excerpt: 'From afar this hot Jupiter resembles a calm deep-ocean marble, yet its atmosphere shreds silicate grains into horizontal glass blades driven at seven times the speed of sound.',
+      stat: '8,700 km/h glass winds',
+      lead: 'The planet’s striking blue hue does not come from water oceans — it comes from high-altitude haze of heated silicate particles scattering blue starlight.',
+      specs: [
+        { k: 'Distance', v: '64.5 ly (Vulpecula)' },
+        { k: 'Wind speed', v: '~8,700 km/h (~Mach 7)' },
+        { k: 'Temperature', v: '~1,000 °C' },
+        { k: 'Rain composition', v: 'Molten silicate glass' }
+      ],
+      body: [
+        'Orbiting thirty times closer to its host star than Earth orbits the Sun, HD 189733 b endures relentless uneven heating between its sunlit and night faces.',
+        'Thermal winds tear across the equator faster than two kilometers per second, flinging condensing drops of glass horizontally like an endless planetary sandblaster.'
+      ]
+    },
+    {
+      id: 'cancri-55e',
+      group: 'interiors',
+      title: 'Super-Earth 55 Cancri e may hide a scorching mantle rich in high-pressure diamond',
+      excerpt: 'Eight times heavier than Earth and hugging its star in an 18-hour year, this lava world could trap a global magma ocean above crystalline carbon layers.',
+      stat: '18-hour year · Lava ocean',
+      lead: 'James Webb infrared data revealed hints of a volatile carbon-rich atmosphere actively replenishing above a hemisphere-wide sea of molten rock.',
+      specs: [
+        { k: 'Distance', v: '41 ly (Cancer)' },
+        { k: 'Mass', v: '8.0 Earth masses' },
+        { k: 'Day-side temp', v: '~2,400 °C magma sea' },
+        { k: 'Atmosphere clue', v: 'CO / CO₂ outgassing (JWST)' }
+      ],
+      body: [
+        'Early carbon-ratio models suggested up to a third of 55 Cancri e’s mass could compress into solid diamond deep beneath a crust of graphite and lava.',
+        'Even if refined measurements lower its total carbon share, JWST confirmed its atmosphere is unexpectedly thick — bubbling upward fresh gas directly out of its churning planetary magma ocean.'
+      ]
+    },
+    {
+      id: 'pillars-of-creation',
+      group: 'universe',
+      title: 'The Pillars of Creation are towering gas nurseries five light-years tall',
+      excerpt: 'Sculpted inside the Eagle Nebula by harsh ultraviolet radiation from newborn O-type stars, these dusty fingers forge fresh solar systems in real time.',
+      stat: '5 light-years tall',
+      lead: 'Our entire Solar System out past Pluto fits inside a tiny knot glowing at the tip of just one of these cosmic spires.',
+      specs: [
+        { k: 'Location', v: 'Eagle Nebula (M16)' },
+        { k: 'Distance', v: '6,500–7,000 light-years' },
+        { k: 'Tallest column', v: '~4–5 light-years' },
+        { k: 'JWST view', v: 'Crimson protostar jets inside' }
+      ],
+      body: [
+        'Dense hydrogen pockets resist erosion longer than surrounding haze, leaving jagged pillars pointing straight toward the hot young star cluster blasting them from above.',
+        'When JWST pierced the dust in near-infrared light, hundreds of newborn ruby-red stars emerged from inside the columns — lighting the very gas walls slowly evaporating around them.'
+      ]
+    },
+    {
+      id: 'hoags-object',
+      group: 'universe',
+      title: 'Hoag’s Object is a nearly perfect blue ring of stars floating around an empty gap',
+      excerpt: 'Almost zero spiral arms, almost zero bridge — just a glowing golden sphere of old stars suspended cleanly inside a giant detached halo of young blue suns.',
+      stat: '121,000 ly outer ring',
+      lead: 'Discovered by Arthur Hoag in 1950, this bizarre ring galaxy looks so eerily symmetric that astronomers even peer through the gap to see another ring galaxy far behind it.',
+      specs: [
+        { k: 'Distance', v: '613 million light-years' },
+        { k: 'Ring diameter', v: '~121,000 light-years' },
+        { k: 'Core stars', v: 'Old yellow spheroid' },
+        { k: 'Formation puzzle', v: 'Likely grazing collision' }
+      ],
+      body: [
+        'Only about 0.1% of known galaxies take on a clean ring geometry, and almost none rival Hoag’s Object for symmetry. A passing dwarf galaxy plunging cleanly through the disk billions of years ago may have sent out a circular shockwave of star formation.',
+        'Look closely at the dark empty moat between core and ring in Hubble imagery and you can spot a second tiny distant ring galaxy shining straight through the gap.'
+      ]
+    },
+    {
+      id: 'bootes-void',
+      group: 'universe',
+      title: 'The Boötes Void spans 330 million light-years of astonishingly empty space',
+      excerpt: 'Where average cosmic volume should pack roughly 2,000 galaxies, astronomers have found only ~60 isolated islands floating inside the “Great Nothing.”',
+      stat: '330M ly empty sphere',
+      lead: 'If the Milky Way sat at the dead center of the Boötes Void, we would not have discovered a single other galaxy until the 1960s.',
+      specs: [
+        { k: 'Diameter', v: '~330 million light-years' },
+        { k: 'Distance', v: '~700 million light-years' },
+        { k: 'Known galaxies', v: '~60 (vs ~2,000 expected)' },
+        { k: 'Structure', v: 'Merged smaller cosmic voids' }
+      ],
+      body: [
+        'Far from being a defect in the cosmos, colossal voids fill roughly 80% of the universe’s volume. Over billions of years, gravity drains sparse regions outward into dense galaxy filaments — merging modest pockets into jaw-dropping deserts.',
+        'Astronomers think the Boötes Void formed like merging soap bubbles: smaller empty regions coalescing into one super-void spanning 0.27% of the observable universe’s width.'
+      ]
+    },
+    {
+      id: 'jades-gs-z14',
+      group: 'universe',
+      title: 'JADES-GS-z14-0 shines from just 290 million years after the Big Bang',
+      excerpt: 'Spotted by James Webb far earlier and brighter than classic galaxy models predicted, this infant galaxy forces theorists to rethink how fast stars switch on.',
+      stat: 'z = 14.32 · 290M yrs old',
+      lead: 'The photons reaching JWST’s gold mirrors left this galaxy when the entire universe was only 2% of its current age.',
+      specs: [
+        { k: 'Redshift', v: 'z = 14.32 (record class)' },
+        { k: 'Lookback age', v: '~290M yrs post-Big Bang' },
+        { k: 'Present distance', v: '~33.8 billion light-years' },
+        { k: 'Width', v: '1,600+ light-years' }
+      ],
+      body: [
+        'Because expanding space stretched its ultraviolet glow nearly fifteenfold into mid-infrared wavelengths, only JWST’s cryogenic eyes could pull out both its crisp spectral signature and unexpected oxygen traces.',
+        'Finding a galaxy hundreds of millions of Suns heavy so astonishingly early hints that nature ignites giant stars and seeds heavy elements far faster than anyone modeled.'
+      ]
+    },
+    {
+      id: 'laniakea',
+      group: 'universe',
+      title: 'Our Milky Way rides a vast gravity watershed called Laniakea',
+      excerpt: 'Stretching 520 million light-years wide, this colossal supercluster funnels over 100,000 galaxies steadily inward toward the hidden Great Attractor.',
+      stat: '520M ly · 100,000 galaxies',
+      lead: 'Just like rain falling on either side of a mountain ridge flows to different oceans, galaxies inside Laniakea stream inward along branching rivers of gravity.',
+      specs: [
+        { k: 'Name meaning', v: '“Immeasurable heaven” (Hawaiian)' },
+        { k: 'Span', v: '520 million light-years' },
+        { k: 'Total mass', v: '~10¹⁷ Suns' },
+        { k: 'Destination', v: 'Great Attractor basin' }
+      ],
+      body: [
+        'Mapped in 2014 by tracking peculiar velocities of 8,000 nearby galaxies, Laniakea revealed Earth’s full cosmic address: Solar System, Orion Arm, Milky Way, Local Group, Virgo edge, Laniakea Supercluster.',
+        'Because dark energy pulls faster than gravity binds at these scales, Laniakea isn’t permanently locked together — over tens of billions of years, cosmic expansion will gently pull its riverbanks apart.'
+      ]
+    },
+    {
+      id: 'tabbys-star',
+      group: 'extremes',
+      title: 'Tabby’s Star randomly dims by up to 22% — far more than any known planet',
+      excerpt: 'When Jupiter crosses in front of our Sun, light drops by 1%. KIC 8462852 plunges irregularly by more than a fifth, sparking decades of detective work.',
+      stat: '22% irregular light dips',
+      lead: 'Discovered by citizen scientists scanning Kepler data, Tabby’s Star briefly ignited wild headlines about alien Dyson swarms before dust clues stepped in.',
+      specs: [
+        { k: 'Distance', v: '1,470 ly (Cygnus)' },
+        { k: 'Star type', v: 'F-type (1.4× Sun mass)' },
+        { k: 'Deepest dip', v: '22% brightness drop' },
+        { k: 'Leading cause', v: 'Uneven fine dust clouds' }
+      ],
+      body: [
+        'Follow-up observations showed blue wavelengths dimmed noticeably more than infrared light — the classic fingerprint of microscopic translucent dust grains rather than an opaque solid megastructure.',
+        'Yet where so much erratic dust keeps coming from — shattered exocomets, a torn moon, or an unstable ring — remains an active astrophysical puzzle.'
+      ]
+    },
+    {
+      id: 'psr-j1748',
+      group: 'extremes',
+      title: 'The fastest-spinning known pulsar rotates 716 times every single second',
+      excerpt: 'Imagine a sphere of pure neutrons heavier than the Sun squeezed to the size of a city, spinning faster than a kitchen blender’s blades.',
+      stat: '716 Hz (43,000 RPM)',
+      lead: 'At PSR J1748-2446ad’s equator, solid neutron crust races past at nearly 24% the speed of light — held together solely by ferocious gravity.',
+      specs: [
+        { k: 'Spin rate', v: '716 rotations/sec' },
+        { k: 'Equatorial speed', v: '~70,000 km/s (0.24 c)' },
+        { k: 'Location', v: 'Terzan 5 globular cluster' },
+        { k: 'Radius limit', v: '< 16 km wide' }
+      ],
+      body: [
+        'Millisecond pulsars earn their breakneck spin by siphoning swirling gas off a companion star like a cosmic waterwheel, whipping their rotation up to hundreds of hertz.',
+        'Physicists watch PSR J1748-2446ad closely because spinning much faster than ~1,000 Hz would rip even ultra-dense neutron matter straight apart under centrifugal stress.'
+      ]
+    },
+    {
+      id: 'm82-starburst',
+      group: 'universe',
+      title: 'The Cigar Galaxy M82 blasts out stars ten times faster than our Milky Way',
+      excerpt: 'A tidal encounter with neighboring spiral M81 triggered a furious starburst core, driving supersonic crimson hydrogen fountains thousands of light-years above its disk.',
+      stat: '10× Milky Way starbirth',
+      lead: 'Inside M82’s crowded heart, massive blue suns are born and detonate as supernovae so rapidly that their overlapping shockwaves blow entire winds of glowing gas straight out of the galaxy.',
+      specs: [
+        { k: 'Distance', v: '12 million light-years' },
+        { k: 'Plume reach', v: '~20,000 light-years tall' },
+        { k: 'Wind speed', v: 'Millions of km/h' },
+        { k: 'Companion', v: 'Triggered by M81 gravity' }
+      ],
+      body: [
+        'JWST revealed sharp emerald and ember filaments curving upward like vertical chimneys — tracing heavy carbon dust lifted out of the starburst core and seeded into intergalactic space.',
+        'That recycling helps enrich future generations of planets far beyond the galaxy where the atoms were first forged.'
+      ]
+    },
+    {
+      id: 'hercules-wall',
+      group: 'universe',
+      title: 'The Hercules–Corona Borealis Great Wall stretches 10 billion light-years',
+      excerpt: 'Mapped by clustering gamma-ray bursts across the sky, this controversial super-filament spans more than a tenth of the entire observable universe.',
+      stat: '~10 billion light-years',
+      lead: 'Classic cosmological models predict nothing should look non-uniform wider than 1.2 billion light-years — making this titanic wall a thrilling stress test of the Cosmological Principle.',
+      specs: [
+        { k: 'Estimated span', v: '~10 billion light-years' },
+        { k: 'Light travel', v: '~10 billion years' },
+        { k: 'Mapped via', v: 'Gamma-ray burst density' },
+        { k: 'Status', v: 'Debated statistical giant' }
+      ],
+      body: [
+        'Because gamma-ray bursts herald the collapse of extreme stars inside distant galaxies, unusual concentrations of bursts can expose hidden dense filaments billions of light-years away.',
+        'Whether future all-sky surveys confirm it as a single bound filament or a lucky line-of-sight alignment, it remains the largest structure ever proposed in astronomy.'
+      ]
+    },
+    {
+      id: 'cmb-cold-spot',
+      group: 'whiteholes',
+      title: 'A giant mysterious Cold Spot chills the ancient afterglow of the Big Bang',
+      excerpt: 'The cosmic microwave background is almost impossibly smooth — except for one eerie patch spanning 1.8 billion light-years that runs noticeably colder than average.',
+      stat: '70 µK colder · 1.8B ly wide',
+      lead: 'Spotted by WMAP and confirmed by Planck, this faint cosmic bruise sits right in the oldest light humans can ever photograph.',
+      specs: [
+        { k: 'Temp anomaly', v: '−70 microkelvin below mean' },
+        { k: 'Apparent width', v: '~10° on the sky' },
+        { k: 'Top explanation', v: 'Rare primordial fluctuation' },
+        { k: 'Wild hypothesis', v: 'Supervoid / parallel bump' }
+      ],
+      body: [
+        'Photons crossing a giant foreground supervoid lose a whisper of energy as expanding space stretches the void beneath them — explaining part of the chill, though not quite all of it.',
+        'Most cosmologists favor an unusually rare random dip baked directly into quantum inflation, while bolder theorists keep checking whether exotic early-universe physics left its subtle thumbprint behind.'
+      ]
+    },
+    {
+      id: 'voyager-heliopause',
+      group: 'solar',
+      title: 'Voyager 1 crossed the Sun’s magnetic shoreline and still whispers home',
+      excerpt: 'Over 24 billion kilometers away, a 1977 spacecraft powered by plutonium runs on less memory than a modern key fob — yet takes nearly a full day for radio light to reach Earth.',
+      stat: '24.9B km · 23 hr light lag',
+      lead: 'In 2012 Voyager 1’s plasma sensors felt the solar wind drop sharply while interstellar cosmic rays surged — marking humanity’s first crossing beyond the heliopause.',
+      specs: [
+        { k: 'Launched', v: 'September 5, 1977' },
+        { k: 'Distance', v: '> 166 AU (~25 billion km)' },
+        { k: 'One-way light', v: '~23 hours' },
+        { k: 'Transmitter power', v: '23 watts (fridge bulb!)' }
+      ],
+      body: [
+        'Even though Voyager 1 left the Solar System’s plasma bubble, it hasn’t left the Sun’s gravity — it will spend roughly 300 years simply reaching the inner edge of the Oort Cloud, and 30,000 years crossing to the far side.',
+        'Carrying the Golden Record etched with Earth sounds and greetings, it remains our farthest silent emissary sailing into galactic space.'
+      ],
+      callout: 'NASA engineers still patch Voyager 1 across a nearly two-day round-trip conversation using 69 kilobytes of vintage onboard memory.'
     }
   ],
 
